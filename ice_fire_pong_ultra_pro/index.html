@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#080b18" />
+  <meta name="description" content="Ice vs Fire Pong — Neon arcade HTML5 game" />
+  <title>Ice vs Fire Pong — Ultra Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <section id="menuScreen" class="screen menu-screen active">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <p>NEON ARENA</p>
+          <h1>ICE <span>VS</span> FIRE PONG</h1>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <p class="subtitle">Frost Kingdom vs Inferno Empire</p>
+        <div class="mode-grid">
+          <button class="mode-btn active" data-mode="ai">Player vs Advanced AI</button>
+          <button class="mode-btn" data-mode="two">Two Player</button>
+        </div>
+
+        <div class="difficulty">
+          <span><button style="text-decoration:none;  class="diff-btn" data-difficulty="insane"><a  href="../index.html" style="text-decoration: none; color: white;">Back to Protfolio</a> </button></span>
+          <div>
+            <button class="diff-btn active" data-difficulty="normal">Normal</button>
+            <button class="diff-btn" data-difficulty="hard">Hard</button>
+            <button class="diff-btn" data-difficulty="insane">Insane</button>
+          </div>
+        </div>
+
+        <button id="startBtn" class="primary-btn">Start Match</button>
+        <p class="hint">Desktop: W/S + Arrow Keys · Mobile: drag paddles</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="hud">
+        <div class="score-box ice">
+          <span>ICE</span>
+          <strong id="iceScore">0</strong>
+        </div>
+        <div class="title-box">
+          <h2>ICE VS FIRE PONG</h2>
+          <p id="statusText">First to 7 wins</p>
+        </div>
+        <div class="score-box fire">
+          <span>FIRE</span>
+          <strong id="fireScore">0</strong>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+        <div id="pauseOverlay" class="overlay hidden">
+          <h3>PAUSED</h3>
+          <p>Tap Resume or press Space</p>
+        </div>
+        <div id="winnerOverlay" class="overlay winner hidden">
+          <p id="winnerSmall">Match Complete</p>
+          <h3 id="winnerText">ICE WINS</h3>
+          <button id="playAgainBtn" class="primary-btn">Play Again</button>
+        </div>
+      </div>
+
+      <footer class="controls-bar">
+        <button id="pauseBtn">Pause</button>
+        <button id="soundBtn">Sound: On</button>
+        <button id="menuBtn">Menu</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/game.js"></script>
+</body>
+</html>
